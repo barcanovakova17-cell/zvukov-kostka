@@ -1,1 +1,48 @@
-<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kráva a tele</title><style>*{box-sizing:border-box}body{margin:0;background:#203b23;display:grid;place-items:center;min-height:100vh;min-height:100dvh}main{width:min(100vw,56.31vh);width:min(100vw,56.31dvh);position:relative}img{display:block;width:100%;height:auto}svg{position:absolute;inset:0;width:100%;height:100%}a{cursor:pointer;outline:none}a:focus-visible polygon{stroke:white;stroke-width:6}polygon{fill:transparent;pointer-events:all}a:active polygon{fill:#ffffff20}#status{position:absolute;bottom:1%;left:5%;right:5%;text-align:center;color:white;background:#333;padding:8px}#status:empty{display:none}</style></head><body><main><img src="krava-tele.webp" alt="Kráva a tele na louce"><svg viewBox="0 0 928 1648" aria-label="Vyber zvíře"><a href="krava_kratka_pauza.mp3" aria-label="Přehrát zvuk krávy" data-audio="cow"><polygon points="0,530 90,510 80,465 130,420 235,440 230,370 270,395 350,350 480,350 570,400 605,370 610,440 700,435 760,480 730,550 580,600 540,720 535,805 440,840 380,1080 330,1390 35,1410 0,1060"/></a><a href="tele_kratka_pauza.mp3" aria-label="Přehrát zvuk telete" data-audio="calf"><polygon points="530,750 590,730 620,700 690,700 740,750 850,725 885,755 850,815 790,845 850,930 865,1160 865,1370 750,1420 550,1410 540,1220 545,1020 565,850 510,810"/></a></svg><audio id="cow" src="krava_kratka_pauza.mp3" preload="auto"></audio><audio id="calf" src="tele_kratka_pauza.mp3" preload="auto"></audio><div id="status" role="status"></div></main><script>document.querySelectorAll('[data-audio]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelectorAll('audio').forEach(x=>{x.pause();x.currentTime=0});document.getElementById('status').textContent='';document.getElementById(a.dataset.audio).play().catch(()=>{document.getElementById('status').textContent='Zvuk se nepodařilo přehrát. Zkus to znovu.'})}));</script></body></html>
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kráva a tele</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#203b23;display:grid;place-items:center;min-height:100vh;min-height:100dvh}
+main{width:min(100vw,56.31vh);width:min(100vw,56.31dvh);position:relative}
+img{display:block;width:100%;height:auto}
+svg{position:absolute;inset:0;width:100%;height:100%}
+a{cursor:pointer;outline:none}
+a:focus-visible polygon{stroke:white;stroke-width:6}
+polygon{fill:transparent;pointer-events:all}
+a:active polygon{fill:#ffffff20}
+#status{position:absolute;bottom:1%;left:5%;right:5%;text-align:center;color:white;background:#333;padding:8px}
+#status:empty{display:none}
+</style>
+</head>
+<body>
+<main>
+<img src="krava-tele.webp" alt="Kráva a tele na louce">
+<svg viewBox="0 0 928 1648" aria-label="Vyber zvíře">
+<a href="krava_ma_tele.mp3" aria-label="Kráva má tele" data-audio="cow">
+<polygon points="0,530 90,510 80,465 130,420 235,440 230,370 270,395 350,350 480,350 570,400 605,370 610,440 700,435 760,480 730,550 580,600 540,720 535,805 440,840 380,1080 330,1390 35,1410 0,1060"/>
+</a>
+<a href="krava_ma_tele.mp3" aria-label="Kráva má tele" data-audio="cow">
+<polygon points="530,750 590,730 620,700 690,700 740,750 850,725 885,755 850,815 790,845 850,930 865,1160 865,1370 750,1420 550,1410 540,1220 545,1020 565,850 510,810"/>
+</a>
+</svg>
+<audio id="cow" src="krava_ma_tele.mp3" preload="auto"></audio>
+<div id="status" role="status"></div>
+</main>
+<script>
+document.querySelectorAll('[data-audio]').forEach(a=>a.addEventListener('click',e=>{
+e.preventDefault();
+const audio=document.getElementById('cow');
+audio.pause();
+audio.currentTime=0;
+document.getElementById('status').textContent='';
+audio.play().catch(()=>{
+document.getElementById('status').textContent='Zvuk se nepodařilo přehrát. Zkus to znovu.';
+});
+}));
+</script>
+</body>
+</html>
